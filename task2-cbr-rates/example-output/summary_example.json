@@ -1,0 +1,99 @@
+{
+  "date": "2026-05-16T11:30:00+03:00",
+  "previous_date": "2026-05-15T11:30:00+03:00",
+  "total_currencies": 54,
+  "top_gainers": [
+    {
+      "char_code": "EGP",
+      "name": "Египетских фунтов",
+      "nominal": 10,
+      "value_per_unit": 1.3823,
+      "previous_per_unit": 1.3695,
+      "delta_rub": 0.0127,
+      "delta_percent": 0.9302
+    },
+    {
+      "char_code": "BYN",
+      "name": "Белорусский рубль",
+      "nominal": 1,
+      "value_per_unit": 26.558,
+      "previous_per_unit": 26.4067,
+      "delta_rub": 0.1513,
+      "delta_percent": 0.573
+    },
+    {
+      "char_code": "KRW",
+      "name": "Вон",
+      "nominal": 1000,
+      "value_per_unit": 0.049,
+      "previous_per_unit": 0.0489,
+      "delta_rub": 0.0001,
+      "delta_percent": 0.2061
+    },
+    {
+      "char_code": "AMD",
+      "name": "Армянских драмов",
+      "nominal": 100,
+      "value_per_unit": 0.1986,
+      "previous_per_unit": 0.1983,
+      "delta_rub": 0.0003,
+      "delta_percent": 0.1341
+    },
+    {
+      "char_code": "TJS",
+      "name": "Сомони",
+      "nominal": 10,
+      "value_per_unit": 7.8253,
+      "previous_per_unit": 7.8206,
+      "delta_rub": 0.0047,
+      "delta_percent": 0.0598
+    }
+  ],
+  "top_losers": [
+    {
+      "char_code": "ZAR",
+      "name": "Рэндов",
+      "nominal": 10,
+      "value_per_unit": 4.3877,
+      "previous_per_unit": 4.458,
+      "delta_rub": -0.0703,
+      "delta_percent": -1.5765
+    },
+    {
+      "char_code": "BRL",
+      "name": "Бразильский реал",
+      "nominal": 1,
+      "value_per_unit": 14.6825,
+      "previous_per_unit": 14.8913,
+      "delta_rub": -0.2088,
+      "delta_percent": -1.4022
+    },
+    {
+      "char_code": "KZT",
+      "name": "Тенге",
+      "nominal": 100,
+      "value_per_unit": 0.1543,
+      "previous_per_unit": 0.1564,
+      "delta_rub": -0.0021,
+      "delta_percent": -1.367
+    },
+    {
+      "char_code": "AUD",
+      "name": "Австралийский доллар",
+      "nominal": 1,
+      "value_per_unit": 52.3593,
+      "previous_per_unit": 53.0839,
+      "delta_rub": -0.7246,
+      "delta_percent": -1.365
+    },
+    {
+      "char_code": "EUR",
+      "name": "Евро",
+      "nominal": 1,
+      "value_per_unit": 85.183,
+      "previous_per_unit": 86.2899,
+      "delta_rub": -1.1069,
+      "delta_percent": -1.2828
+    }
+  ]
+}

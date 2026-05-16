@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Калькулятор заработка стримера</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>Калькулятор заработка стримера</h1>
+      <p class="subtitle">
+        Считает чистый доход с учётом комиссии студии, стажевого бонуса, налогового режима и текущего курса ЦБ&nbsp;РФ.
+      </p>
+    </header>
+
+    <section class="grid">
+      <form id="calc-form" class="card form" autocomplete="off">
+        <h2>Параметры расчёта</h2>
+
+        <div class="field">
+          <label for="hours">Часов работы в день</label>
+          <input type="number" id="hours" name="hours" min="1" max="16" step="0.5" value="6" required />
+        </div>
+
+        <div class="field">
+          <label for="days">Дней в неделю</label>
+          <input type="number" id="days" name="days" min="1" max="7" step="1" value="5" required />
+        </div>
+
+        <div class="field">
+          <label for="earnings">Грязный доход за час, $</label>
+          <input type="number" id="earnings" name="earnings" min="0" step="0.5" value="15" required />
+          <small>Сколько в среднем приходит на аккаунт до удержаний студии.</small>
+        </div>
+
+        <div class="field">
+          <label for="commission">Комиссия студии, %</label>
+          <input type="number" id="commission" name="commission" min="0" max="90" step="1" value="40" required />
+        </div>
+
+        <div class="field">
+          <label for="experience">Стаж в студии, месяцев</label>
+          <input type="number" id="experience" name="experience" min="0" max="120" step="1" value="2" required />
+          <small>Влияет на надбавку: 1м → 5%, 3м → 10%, 6м → 15%, 12м+ → 20%.</small>
+        </div>
+
+        <div class="field">
+          <label for="tax">Налоговый режим</label>
+          <select id="tax" name="tax">
+            <option value="none">Без налога</option>
+            <option value="npd" selected>НПД (самозанятый), 6%</option>
+            <option value="ndfl">НДФЛ, 13%</option>
+          </select>
+        </div>
+
+        <div class="field rate-field">
+          <label for="rate">Курс USD → RUB</label>
+          <div class="rate-row">
+            <input type="number" id="rate" name="rate" min="1" step="0.01" value="80" required />
+            <button type="button" id="fetch-rate" class="btn btn-secondary" title="Подтянуть курс ЦБ РФ">
+              ↻ ЦБ&nbsp;РФ
+            </button>
+          </div>
+          <small id="rate-info" class="rate-info">Курс по умолчанию. Нажмите «ЦБ РФ», чтобы подтянуть актуальный.</small>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Рассчитать</button>
+          <button type="button" id="reset" class="btn btn-ghost">Сбросить</button>
+        </div>
+      </form>
+
+      <section class="card result" aria-live="polite">
+        <h2>Результат</h2>
+
+        <div class="result-main">
+          <div class="result-row">
+            <span>Чистыми за месяц</span>
+            <strong id="net-month">—</strong>
+          </div>
+          <div class="result-row sub">
+            <span>За день</span>
+            <strong id="net-day">—</strong>
+          </div>
+          <div class="result-row sub">
+            <span>За час</span>
+            <strong id="net-hour">—</strong>
+          </div>
+        </div>
+
+        <table class="breakdown">
+          <thead>
+            <tr>
+              <th>Шаг</th>
+              <th class="num">Сумма</th>
+            </tr>
+          </thead>
+          <tbody id="breakdown-body">
+            <tr><td colspan="2" class="empty">Заполните форму и нажмите «Рассчитать».</td></tr>
+          </tbody>
+        </table>
+
+        <p class="hint" id="bonus-hint"></p>
+      </section>
+    </section>
+
+    <footer class="footer">
+      Сделано в рамках тестового задания. Курс ЦБ РФ: cbr-xml-daily.ru.
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
